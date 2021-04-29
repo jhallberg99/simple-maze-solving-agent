@@ -10,7 +10,7 @@ public class RandomRobot extends RobotClass {
     private Position previousPosition;
 
     /**
-     * Constructs a "robot" to be used to traverse a maze.
+     * Constructs a "robot" to traverse a maze.
      *
      * @param m - Maze for the robot to traverse.
      */

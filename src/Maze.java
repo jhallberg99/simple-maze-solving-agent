@@ -3,6 +3,7 @@ import java.util.Scanner;
 
 /**
  * Maze class with a matrix representing the maze.
+ *
  * @author Jacob Hållberg (ens19jbg)
  */
 
@@ -12,6 +13,7 @@ public class Maze {
     /**
      * Construct Maze object from a file using a 2d ArrayList.
      * The file must contain the correct characters for the object to be created.
+     *
      * @param r - File reader.
      */
     public Maze(java.io.Reader r){
@@ -48,8 +50,9 @@ public class Maze {
 
     /**
      * Checks if a position is possible to move to.
+     *
      * @param p - Position to check.
-     * @return boolean
+     * @return - Boolean.
      */
     public boolean isMovable(Position p){
         int y = p.getY();
@@ -65,8 +68,9 @@ public class Maze {
 
     /**
      * Checks if a position is the end goal of a maze.
+     *
      * @param p - Position to check.
-     * @return boolean
+     * @return - Boolean, true if it is the goal, false otherwise.
      */
     public boolean isGoal(Position p){
         int y = p.getY();
@@ -77,6 +81,7 @@ public class Maze {
 
     /**
      * Loops through the maze to find the start position.
+     *
      * @return - The start position.
      */
     public Position getStart(){
@@ -93,6 +98,7 @@ public class Maze {
 
     /**
      * Loops through the maze to find the row with the maximum number of columns.
+     *
      * @return - Maximum number of columns.
      */
     public int getNumColumns(){
@@ -110,6 +116,7 @@ public class Maze {
 
     /**
      * Finds the number of rows in the maze.
+     *
      * @return - Number of rows.
      */
     public int getNumRows(){

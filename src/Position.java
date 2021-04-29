@@ -2,6 +2,7 @@ import java.util.Objects;
 
 /**
  * Position class with two integers representing the two axes.
+ *
  * @author Jacob Hållberg (ens19jbg)
  */
 public class Position {
@@ -10,8 +11,9 @@ public class Position {
 
     /**
      * Construct Position object by defining the x and y value.
-     * @param x
-     * @param y
+     *
+     * @param x - x value.
+     * @param y - y value.
      */
     public Position(int x, int y){
         this.x = x;
@@ -20,7 +22,8 @@ public class Position {
 
     /**
      * Returns the x value stored in the position.
-     * @return x
+     *
+     * @return - The x value.
      */
     public int getX(){
         return this.x;
@@ -28,7 +31,8 @@ public class Position {
 
     /**
      * Returns the y value stored in the position.
-     * @return y
+     *
+     * @return - The y value.
      */
     public int getY(){
         return this.y;
@@ -36,7 +40,8 @@ public class Position {
 
     /**
      * Returns the position below the object position.
-     * @return The position below.
+     *
+     * @return - The position below.
      */
     public Position getPosToSouth(){
         return new Position(x, y+1);
@@ -44,7 +49,8 @@ public class Position {
 
     /**
      * Returns the position above the object position.
-     * @return The position above.
+     *
+     * @return - The position above.
      */
     public Position getPosToNorth(){
         return new Position(x, y-1);
@@ -52,7 +58,8 @@ public class Position {
 
     /**
      * Returns the position to the left the object position.
-     * @return The position to the left.
+     *
+     * @return - The position to the left.
      */
     public Position getPosToWest(){
         return new Position(x-1, y);
@@ -60,7 +67,8 @@ public class Position {
 
     /**
      * Returns the position to the right the object position.
-     * @return The position to the right.
+     *
+     * @return - The position to the right.
      */
     public Position getPosToEast(){
         return new Position(x+1, y);
@@ -68,8 +76,9 @@ public class Position {
 
     /**
      * Checks if an object is equal to the position.
-     * @param o - Object to check
-     * @return boolean
+     *
+     * @param o - Object to check.
+     * @return - Boolean, true if equal, false if not.
      */
     @Override
     public boolean equals(Object o) {
@@ -80,8 +89,9 @@ public class Position {
     }
 
     /**
-     * Enables the position to be used as keys in a hash table
-     * @return
+     * Enables the position to be used as keys in a hash table.
+     *
+     * @return - An integer representing the object.
      */
     @Override
     public int hashCode() {

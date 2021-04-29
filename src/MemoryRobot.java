@@ -12,7 +12,7 @@ public class MemoryRobot extends RobotClass {
     ArrayList<Position> visitedPositions;
 
     /**
-     * Constructs a "robot" to be used to traverse a maze.
+     * Constructs a "robot" to traverse a maze.
      *
      * @param m - Maze for the robot to traverse.
      */
@@ -70,8 +70,9 @@ public class MemoryRobot extends RobotClass {
 
     /**
      * Checks if a position has not been visited before.
+     *
      * @param p - Position to check.
-     * @return - boolean depending on whether the position has been visited or not.
+     * @return - Boolean depending on whether the position has been visited or not.
      *           False if visited, true if not visited.
      */
     private boolean notVisited(Position p){

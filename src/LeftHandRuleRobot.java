@@ -9,7 +9,7 @@ public class LeftHandRuleRobot extends RobotClass {
     private String direction;
 
     /**
-     * Constructs a "robot" to be used to traverse a maze. Initializes the robot to face north.
+     * Constructs a "robot" to traverse a maze. Initializes the robot to face north.
      *
      * @param m - Maze for the robot to traverse.
      */

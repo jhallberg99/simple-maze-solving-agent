@@ -8,9 +8,9 @@ public abstract class RobotClass implements Robot{
     protected Position position;
 
     /**
-     * Constructs a "robot" to be used to traverse a maze.
+     * Constructs a "robot" to traverse a maze.
      *
-     * @param m - Maze for the robot to traverse.
+     * @param maze - Maze for the robot to traverse.
      */
     public RobotClass(Maze maze){
         this.maze = maze;
@@ -18,7 +18,7 @@ public abstract class RobotClass implements Robot{
     }
 
     /**
-     * Method intended to implement the robot moving one step.
+     * Method intended to implement the algorithm moving the robot one step.
      */
     public abstract void move();
 
@@ -34,7 +34,7 @@ public abstract class RobotClass implements Robot{
     /**
      * Checks if the robot has reached the goal of the maze.
      *
-     * @return - boolean, true if robot has reached goal, false if not.
+     * @return - Boolean, true if robot has reached goal, false if not.
      */
     public boolean hasReachedGoal() {
         return maze.isGoal(position);
