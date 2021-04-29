@@ -2,7 +2,8 @@ import java.util.ArrayList;
 import java.util.Collections;
 
 /**
- * RandomRobot class extended from RobotClass with positions and a maze to move through at random.
+ * RandomRobot class extended from RobotClass. Moves through the maze at random.
+ *
  * @author Jacob Hållberg (ens19jbg)
  */
 public class RandomRobot extends RobotClass {

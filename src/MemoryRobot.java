@@ -2,14 +2,20 @@ import java.util.ArrayList;
 import java.util.Stack;
 
 /**
- * MemoryRobot class extended from RobotClass, traverses a
+ * MemoryRobot class extended from RobotClass. Traverses a
  * maze using an iterative depth-first algorithm.
- * @author Jacob Hållberg
+ *
+ * @author Jacob Hållberg (ens19jbg)
  */
 public class MemoryRobot extends RobotClass {
     Stack<Position> currentPath;
     ArrayList<Position> visitedPositions;
 
+    /**
+     * Constructs a "robot" to be used to traverse a maze.
+     *
+     * @param m - Maze for the robot to traverse.
+     */
     public MemoryRobot(Maze m){
         super(m);
 
@@ -20,6 +26,11 @@ public class MemoryRobot extends RobotClass {
         visitedPositions.add(position);
     }
 
+    /**
+     * Moves the robot to a new unvisited position, adds it to the currentPath Stack
+     * and the visitedPositions arrayList. If no new unvisited position is available the robot
+     * takes a step back by popping the Stack and moves to the position at the top of the stack.
+     */
     @Override
     public void move() {
         Position north = position.getPosToNorth();
@@ -27,16 +38,16 @@ public class MemoryRobot extends RobotClass {
         Position west = position.getPosToWest();
         Position east = position.getPosToEast();
 
-        if(maze.isMovable(north) && !hasVisited(north)){
+        if(maze.isMovable(north) && notVisited(north)){
             setPosition(north);
         }
-        else if(maze.isMovable(east) && !hasVisited(east)){
+        else if(maze.isMovable(east) && notVisited(east)){
             setPosition(east);
         }
-        else if(maze.isMovable(south) && !hasVisited(south)){
+        else if(maze.isMovable(south) && notVisited(south)){
             setPosition(south);
         }
-        else if(maze.isMovable(west) && !hasVisited(west)){
+        else if(maze.isMovable(west) && notVisited(west)){
             setPosition(west);
         }
         else{
@@ -45,19 +56,30 @@ public class MemoryRobot extends RobotClass {
         }
     }
 
+    /**
+     * Sets the position of a robot to a new one, saves it in the currentPath stack
+     * and the visitedPositions arrayList.
+     *
+     * @param p - Position to move to.
+     */
     private void setPosition(Position p){
         position = p;
         currentPath.push(p);
         visitedPositions.add(p);
     }
 
-    private boolean hasVisited(Position p){
-        boolean found = false;
-        for (int i = 0; i < visitedPositions.size() && !found; i++) {
+    /**
+     * Checks if a position has not been visited before.
+     * @param p - Position to check.
+     * @return - boolean depending on whether the position has been visited or not.
+     *           False if visited, true if not visited.
+     */
+    private boolean notVisited(Position p){
+        for (int i = 0; i < visitedPositions.size(); i++) {
             if(p.equals(visitedPositions.get(i))){
-                found = true;
+                return false;
             }
         }
-        return found;
+        return true;
     }
 }
