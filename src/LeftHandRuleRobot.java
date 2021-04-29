@@ -1,10 +1,10 @@
 
 public class LeftHandRuleRobot extends RobotClass {
-    private int direction;
+    private String direction;
 
     public LeftHandRuleRobot(Maze m){
         super(m);
-        direction = 1;
+        direction = "north";
     }
 
     @Override
@@ -13,36 +13,51 @@ public class LeftHandRuleRobot extends RobotClass {
         Position south = position.getPosToSouth();
         Position west = position.getPosToWest();
         Position east = position.getPosToEast();
+        boolean changedPos = false;
 
-        switch (direction){
-            case 1: if(maze.isMovable(west)){
+        while (!changedPos){
+            switch (direction) {
+                case "north":
+                    if (maze.isMovable(west)) {
                         position = west;
-                        direction = 4;
-                    }else if(maze.isMovable(north)){
+                        direction = "west";
+                        changedPos = true;
+                    } else if (maze.isMovable(north)) {
                         position = north;
-                    }else direction = 2;
-                break;
-            case 2: if(maze.isMovable(north)){
+                        changedPos = true;
+                    } else direction = "east";
+                    break;
+                case "east":
+                    if (maze.isMovable(north)) {
                         position = north;
-                        direction = 1;
-                    }else if(maze.isMovable(east)){
+                        direction = "north";
+                        changedPos = true;
+                    } else if (maze.isMovable(east)) {
                         position = east;
-                    }else direction = 3;
-                break;
-            case 3: if(maze.isMovable(east)){
+                        changedPos = true;
+                    } else direction = "south";
+                    break;
+                case "south":
+                    if (maze.isMovable(east)) {
                         position = east;
-                        direction = 2;
-                    }else if(maze.isMovable(south)){
+                        direction = "east";
+                        changedPos = true;
+                    } else if (maze.isMovable(south)) {
                         position = south;
-                    }else direction = 4;
-                break;
-            case 4: if(maze.isMovable(south)){
+                        changedPos = true;
+                    } else direction = "west";
+                    break;
+                case "west":
+                    if (maze.isMovable(south)) {
                         position = south;
-                        direction = 3;
-                    }else if(maze.isMovable(west)){
+                        direction = "south";
+                        changedPos = true;
+                    } else if (maze.isMovable(west)) {
                         position = west;
-                    }else direction = 1;
-                break;
+                        changedPos = true;
+                    } else direction = "north";
+                    break;
+            }
         }
     }
 }

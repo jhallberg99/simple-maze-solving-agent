@@ -1,6 +1,11 @@
 import java.util.ArrayList;
 import java.util.Stack;
 
+/**
+ * MemoryRobot class extended from RobotClass, traverses a
+ * maze using an iterative depth-first algorithm.
+ * @author Jacob Hållberg
+ */
 public class MemoryRobot extends RobotClass {
     Stack<Position> currentPath;
     ArrayList<Position> visitedPositions;
