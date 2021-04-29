@@ -17,7 +17,6 @@ public class TestPosition {
     @AfterEach
     public void teardown(){
         p = null;
-        assertNull(p);
     }
 
     @Test
