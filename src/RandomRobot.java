@@ -38,7 +38,7 @@ public class RandomRobot extends RobotClass {
         Position east = position.getPosToEast();
 
         boolean changedPos = false;
-        for (int i = 0; i < orderList.size(); i++) {
+        for (int i = 0; (i < orderList.size()) && !changedPos; i++) {
             if (orderList.get(i) == 0 && maze.isMovable(south) && !south.equals(previousPosition)) {
                 setPosition(south);
                 changedPos = true;
