@@ -8,8 +8,8 @@ import java.util.Stack;
  * @author Jacob Hållberg (ens19jbg)
  */
 public class MemoryRobot extends RobotClass {
-    Stack<Position> currentPath;
-    ArrayList<Position> visitedPositions;
+    private Stack<Position> currentPath;
+    private ArrayList<Position> visitedPositions;
 
     /**
      * Constructs a "robot" to traverse a maze.
