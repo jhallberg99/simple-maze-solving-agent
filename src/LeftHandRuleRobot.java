@@ -31,7 +31,7 @@ public class LeftHandRuleRobot extends RobotClass {
         Position east = position.getPosToEast();
         boolean changedPos = false;
 
-        while (!changedPos){
+        while (!changedPos){ 
             switch (direction) {
                 case "north":
                     if (maze.isMovable(west)) {
